@@ -1,1 +1,30 @@
+name: tests
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # weekly, to catch breaking changes in gym-pybullet-drones main
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install gym-pybullet-drones (main) and this package
+        run: |
+          python -m pip install --upgrade pip
+          pip install "gym-pybullet-drones @ git+https://github.com/learnsyslab/gym-pybullet-drones.git"
+          pip install -e ".[test]"
+      - name: Run tests
+        run: pytest -q
