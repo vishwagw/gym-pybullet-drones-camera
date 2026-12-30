@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gym-pybullet-drones-camera"
+version = "0.1.0"
+description = "Posed onboard camera recording (images, camera poses, intrinsics, depth) for gym-pybullet-drones"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vishwa GW" }]
+requires-python = ">=3.10"
+# gym-pybullet-drones itself is not on PyPI: install it from GitHub first (see README)
+dependencies = [
+    "numpy>=1.24",
+    "pybullet>=3.2.5",
+    "pillow>=9.0",
+    "scipy>=1.10",
+]
+keywords = ["drones", "quadcopter", "pybullet", "gym-pybullet-drones", "camera",
+            "visual odometry", "slam", "dataset", "world model"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+gpd-record-camera = "gpd_camera.record_camera:main"
+
+[project.urls]
+Homepage = "https://github.com/vishwagw/gym-pybullet-drones-camera"
+Issues = "https://github.com/vishwagw/gym-pybullet-drones-camera/issues"
+"gym-pybullet-drones" = "https://github.com/learnsyslab/gym-pybullet-drones"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
